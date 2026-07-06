@@ -1,8 +1,7 @@
 # Jetha's Space
 
-<img src="https://jetha3317.github.io/assets/images/jetha.png">
 
-Welcome to my website repository. You can find the live website [here](https://jetha.github.io/).
+Welcome to my website repository. You can find the live website [here](https://jetha3317.github.io/).
 
 ## Open Source
 
