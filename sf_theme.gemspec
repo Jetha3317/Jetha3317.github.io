@@ -4,7 +4,7 @@ Gem::Specification.new do |s|
   s.name          = 'sf_theme'
   s.version       = '0.0.1'
   s.license       = ''
-  s.authors       = ['Samuel Farrens']
+  s.authors       = ['Jetha Ram']
   s.email         = ['']
   s.homepage      = ''
   s.summary       = ''
