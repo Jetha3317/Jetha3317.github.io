@@ -1,0 +1,211 @@
+@import "variables";
+@import "shared";
+@import "size";
+
+// ── Hero section ──────────────────────────────────────────────────────────────
+
+.about-hero {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem;
+  border-radius: 0.6rem;
+  background: $surface-gradient;
+  @include shadow;
+
+  @include mobile {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    padding: 2rem 1.25rem;
+  }
+}
+
+.about-hero-image-wrap {
+  flex-shrink: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.10), 0 6px 20px 0 rgba(0, 0, 0, 0.09);
+
+  @include desktop { width: 200px; height: 220px; }
+  @include tablet  { width: 170px; height: 190px; }
+  @include mobile  { width: 160px; height: 180px; }
+}
+
+.about-hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.about-hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.about-hero-name {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  color: $h1-color;
+  margin: 0;
+}
+
+.main-content .about-hero-name:after { display: none; }
+
+.about-hero-tagline {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: $body-text-color;
+  margin: 0;
+  font-weight: 300;
+}
+
+.about-hero-position {
+  font-size: 0.9rem;
+  color: $pub-author-color;
+  margin: 0 0 0.5rem;
+  font-style: italic;
+}
+
+.about-hero-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+
+  @include mobile { justify-content: center; }
+}
+
+.about-hero-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: $card-bg-color;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.10), 0 6px 20px 0 rgba(0, 0, 0, 0.09);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+
+  &:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.10);
+  }
+}
+
+.about-hero-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.about-hero-icon--zoom {
+  width: 36px;
+  height: 36px;
+  transform: scale(1.3);
+}
+
+// ── Legacy about-image (kept for any old pages that still use it) ─────────────
+
+.about-image-container {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  border-radius: 0.3rem;
+  @include shadow;
+
+  @include desktop { height: 25rem; width: 30rem; }
+  @include tablet  { height: 22rem; width: 26rem; }
+  @include mobile  { width: 90%; aspect-ratio: 4 / 3; }
+}
+
+.about-image {
+  width: 100%;
+  height: 80%;
+  object-fit: cover;
+  object-position: 0 -65px;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.about-name {
+  margin: 1rem;
+  font-weight: 600;
+}
+
+.about-tag {
+  margin: 1rem;
+  padding-bottom: 1rem;
+  font-weight: 300;
+}
+
+// ── Inline content elements ───────────────────────────────────────────────────
+
+.about-logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.about-org-logo {
+  display: block;
+  object-fit: contain;
+  height: auto;
+
+  @include desktop { max-width: 260px; max-height: 80px; }
+  @include tablet  { max-width: 200px; max-height: 65px; }
+  @include mobile  { max-width: 160px; max-height: 55px; }
+}
+
+.about-iframe-container {
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 0;
+  border: 1px solid $border-color;
+  border-radius: 0.3rem;
+  overflow: hidden;
+
+  @include desktop { padding-top: 33.75%; width: 60%; }
+  @include tablet  { padding-top: 45%;    width: 80%; }
+  @include mobile  { padding-top: 56.25%; width: 100%; }
+}
+
+.about-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// ── Dark mode ─────────────────────────────────────────────────────────────────
+
+body.dark-mode .about-hero {
+  background: linear-gradient(135deg, $dm-surface 0%, $dm-hover 100%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4), 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .about-hero-name     { color: #fff; }
+body.dark-mode .about-hero-tagline  { color: $dm-text; }
+body.dark-mode .about-hero-position { color: $dm-muted; }
+body.dark-mode .about-hero-image-wrap {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.20), 0 6px 20px 0 rgba(0, 0, 0, 0.15);
+}
+
+body.dark-mode .about-hero-icon-link {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}

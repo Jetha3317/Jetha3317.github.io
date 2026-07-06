@@ -1,0 +1,117 @@
+@import "variables";
+@import "size";
+@import "shared";
+
+// ── Stats bar ─────────────────────────────────────────────────────────────────
+
+.travel-stats {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.travel-stat {
+  background: #fff;
+  border-radius: 0.5rem;
+  padding: 1rem 1.5rem;
+  text-align: center;
+  @include shadow;
+  flex: 1;
+  min-width: 110px;
+}
+
+.travel-stat-number {
+  display: block;
+  font-size: 2rem;
+  font-weight: 700;
+  color: $h1-underline-color;
+  line-height: 1.1;
+}
+
+.travel-stat-label {
+  font-size: 0.78rem;
+  color: $pub-author-color;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-top: 0.2rem;
+}
+
+// ── Map ───────────────────────────────────────────────────────────────────────
+
+.travel-map-container {
+  border-radius: 0.5rem;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+#travel-map {
+  @include desktop { height: 420px; }
+  @include tablet  { height: 360px; }
+  @include mobile  { height: 280px; }
+}
+
+// ── Country chip grid ─────────────────────────────────────────────────────────
+
+.travel-country-grid {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+
+  @include desktop { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+  @include tablet  { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  @include mobile  { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 0.5rem; }
+}
+
+.travel-country-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  background: #fff;
+  border-radius: 0.4rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  font-size: 0.88rem;
+  color: $body-text-color;
+  transition: box-shadow 0.2s, transform 0.2s;
+
+  &:hover {
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.13);
+    transform: translateY(-1px);
+  }
+}
+
+.travel-country-flag {
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.travel-country-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// ── Dark mode ─────────────────────────────────────────────────────────────────
+
+body.dark-mode .travel-stat {
+  background: $dm-surface;
+  color: $dm-text;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .travel-stat-label { color: $dm-muted; }
+
+body.dark-mode .travel-map-container {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .travel-country-chip {
+  background: $dm-surface;
+  color: $dm-text;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+
+  &:hover { box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45); }
+}

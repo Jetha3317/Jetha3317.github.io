@@ -1,0 +1,15 @@
+- name: Jetha Ram
+  link: /index.html
+  image: jetha.png
+- name: About
+  link: /about.html
+- name: CV
+  link: /cv.html
+# - name: Publications
+#   link: /publications.html
+- name: Project
+  link: /project.html
+# - name: Tutorials
+#   link: /tutorials.html
+- name: Blog
+  link: /blog.html

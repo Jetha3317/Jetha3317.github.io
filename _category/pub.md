@@ -1,0 +1,8 @@
+<!-- 
+#Used for Publication
+---
+short_name: pub
+name: Publications
+description: A list of papers.
+---
+ -->

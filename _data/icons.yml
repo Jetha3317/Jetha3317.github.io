@@ -1,0 +1,19 @@
+# - link: http://www.cosmostat.org/people/sfarrens
+#   image: cosmostat.png
+#   alt: CosmoStat
+#   zoom: true
+- link: https://github.com/jetha3317
+  image: github.svg
+  alt: GitHub
+- link: https://x.com/jetha3317
+  image: x.svg
+  alt: X
+- link: https://www.linkedin.com/in/jetha3317/
+  image: linkedin.svg
+  alt: LinkedIn
+# - link: https://orcid.org/0000-0002-9594-9387
+#   image: orcid.svg
+#   alt: ORCID
+# - link: https://www.goodreads.com/user/show/31639065-sam-farrens
+#   image: goodreads.svg
+#   alt: Goodreads

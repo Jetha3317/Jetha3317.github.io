@@ -1,0 +1,15 @@
+# Papers are displayed newest-first as thumbnail cards on the publications page.
+# Each entry links directly to arXiv (or doi/ads if arxiv is absent).
+# No individual post pages are generated from this file.
+
+# - title: 
+#   image: 
+#   year: 
+#   journal: 
+#   authors: 
+#   arxiv: 
+#   ads:
+#   pdf: 
+#   bibtex:
+#   doi: 
+#   excerpt: 

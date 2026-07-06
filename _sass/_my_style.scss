@@ -1,0 +1,666 @@
+// Import SCSS variables
+@import "variables";
+@import "shared";
+@import "size";
+// Import SCSS files
+@import "about";
+@import "cards";
+@import "scrollytelling";
+@import "blog";
+@import "code";
+@import "cv";
+@import "footer";
+@import "home";
+@import "markdown";
+@import "navigation";
+@import "post";
+@import "pub";
+@import "toc";
+@import "travel";
+
+// Suppress all transitions while restoring saved theme on page load
+body.no-transition * { transition: none !important; }
+
+//Set basic properties
+html {
+  -ms-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: $body-font-family;
+  color: $body-text-color;
+  background-color: $body-bg-color;
+  padding: 0;
+  margin: 0;
+  line-height: 1.65;
+
+}
+
+a {
+  color: $body-link-color;
+  text-decoration: none;
+
+  &:hover {
+    color: $body-link-hover-color;
+    text-decoration: none;
+  }
+
+}
+
+img {
+  max-width: 100%;
+}
+
+// ── Table wrapper (injected by JS) ────────────────────────────────────────────
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-radius: 0.4rem;
+  border: 1px solid $nav-border-color;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+
+  thead th {
+    background: rgba($h1-underline-color, 0.07);
+    color: $heading-color;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.6rem 1rem;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 2px solid rgba($h1-underline-color, 0.2);
+  }
+
+  tbody tr {
+    border-bottom: 1px solid $nav-border-color;
+    transition: background 0.12s ease;
+
+    &:last-child { border-bottom: none; }
+    &:nth-child(even) { background: rgba($h1-underline-color, 0.025); }
+    &:hover { background: rgba($h1-underline-color, 0.055); }
+  }
+
+  td {
+    padding: 0.55rem 1rem;
+    font-size: 0.9rem;
+    vertical-align: top;
+  }
+}
+
+body.dark-mode {
+  .table-wrap {
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  table thead th {
+    background: rgba($dm-accent, 0.1);
+    color: $dm-text;
+    border-bottom-color: rgba($dm-accent, 0.25);
+  }
+
+  table tbody tr {
+    border-bottom-color: rgba(255, 255, 255, 0.06);
+
+    &:nth-child(even) { background: rgba(255, 255, 255, 0.03); }
+    &:hover           { background: rgba($dm-accent, 0.07); }
+  }
+
+  table td { color: $dm-text; }
+}
+
+.main-content {
+
+  margin: 0 auto;
+  overflow: visible;
+  font-weight: $body-font-weight;
+
+  @include desktop {
+    max-width: 800px;
+    padding: 2rem 2rem;
+    font-size: $body-font-size;
+  }
+
+  @include tablet {
+    max-width: 92%;
+    padding: 2rem 2rem;
+    font-size: $body-font-size-tablet;
+  }
+
+  @include mobile {
+    max-width: 96%;
+    padding: 1.5rem 1.25rem;
+    font-size: $body-font-size-mobile;
+  }
+
+  // Headings need a scroll-margin-top so anchor clicks land below both the
+  // sticky nav and (when present) the sticky TOC pill bar.
+  h1, h2, h3 {
+    scroll-margin-top: calc(var(--nav-height, 57px) + var(--toc-height, 0px) + 0.75rem);
+  }
+
+  h1 {
+    color: $h1-color;
+    font-weight: $h1-font-weight;
+
+    &:after {
+      content: "";
+      display: block;
+      width: 4rem;
+      border-bottom: 3px solid $h1-underline-color;
+    }
+
+    @include desktop { font-size: $h1-font-size; }
+    @include tablet  { font-size: $h1-font-size-tablet; }
+    @include mobile  { font-size: $h1-font-size-mobile; }
+  }
+
+  h2 {
+    color: $heading-color;
+    font-weight: $heading-font-weight;
+
+    &:after {
+      content: "";
+      display: block;
+      width: 4rem;
+      border-bottom: 2px solid $heading-underline-color;
+    }
+
+    @include desktop { font-size: $h2-font-size; }
+    @include tablet  { font-size: $h2-font-size-tablet; }
+    @include mobile  { font-size: $h2-font-size-mobile; }
+  }
+
+  h3 {
+    color: $heading-color;
+    font-weight: $heading-font-weight;
+
+    @include desktop { font-size: $h3-font-size; }
+    @include tablet  { font-size: $h3-font-size-tablet; }
+    @include mobile  { font-size: $h3-font-size-mobile; }
+  }
+
+  h5 {
+    padding: 0.35em 40px;
+    margin: 2rem 2rem;
+    width: 90%;
+    color: $h5-color;
+    font-family: $h5-font-family;
+    font-style: $h5-font-style;
+    font-weight: $h5-font-weight;
+    line-height: 1.45;
+    position: relative;
+
+    &:before {
+      display: block;
+      padding-left: 10px;
+      content: "\201C";
+      font-size: 80px;
+      position: absolute;
+      left: -20px;
+      top: -20px;
+      color: $h5-color;
+    }
+
+    @include desktoptab { font-size: $h5-font-size; }
+    @include mobile     { font-size: $h5-font-size-mobile; }
+  }
+
+  h4,
+  h6 {
+    color: $heading-color;
+    font-weight: $heading-small-font-weight;
+  }
+
+  strong {
+    font-weight: $strong-font-weight;
+  }
+
+  p {
+    margin-bottom: 1em;
+  }
+
+
+  ul.special {
+    list-style-type: circle;
+  }
+
+  ol {
+    margin-top: 0;
+  }
+
+  dl {
+    padding: 0;
+
+    dt {
+      padding: 0;
+      margin-top: 1rem;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    dd {
+      padding: 0;
+      margin-bottom: 1rem;
+    }
+  }
+
+  blockquote {
+    > :first-child { margin-top: 0; }
+    > :last-child  { margin-bottom: 0; }
+  }
+
+  hr {
+    height: 1px;
+    padding: 0;
+    margin: 1rem 0;
+    background-color: $nav-line-color;
+    border: 0;
+  }
+
+  // ── Collapsible blocks — use <details markdown="block"> in markdown ─────────
+  details {
+    border: 1px solid $nav-line-color;
+    border-radius: 0.4rem;
+    margin: 1.75em 0;
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.7rem 1rem;
+      font-weight: 500;
+      color: $h1-underline-color;
+      background: $surface-gradient;
+      border-radius: 0.4rem;
+      user-select: none;
+
+      &::-webkit-details-marker { display: none; }
+
+      &::before {
+        content: "▶";
+        font-size: 0.65em;
+        transition: transform 0.2s ease;
+        flex-shrink: 0;
+      }
+    }
+
+    &[open] > summary {
+      border-radius: 0.4rem 0.4rem 0 0;
+      border-bottom: 1px solid $nav-line-color;
+      &::before { transform: rotate(90deg); }
+    }
+
+    > *:not(summary):first-of-type { margin-top: 1rem; }
+    > *:not(summary):last-child     { margin-bottom: 1rem; }
+
+    > *:not(summary) {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+
+  // ── Inline highlighter — use <mark>...</mark> in markdown ─────────────────
+  // Works for plain text, inline math \(...\), and display math $$...$$.
+  // When wrapping display math, the mark auto-promotes to block via :has().
+  mark {
+    background: $mark-bg;
+    color: inherit;
+    border-radius: 0.2em;
+    padding: 0.05em 0.25em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+
+    &:has(mjx-container[display="true"]) {
+      display: block;
+      border-radius: 0.4rem;
+      padding: 0.4rem 1rem;
+    }
+  }
+}
+
+// DARK MODE STYLES
+// $dm-* palette is defined in variables.scss
+
+body.dark-mode {
+  background: $dm-bg;
+  color: $dm-text;
+}
+
+body.dark-mode a {
+  color: $dm-accent;
+}
+
+body.dark-mode details {
+  border-color: $dm-hover;
+
+  summary {
+    color: $dm-accent;
+    background: linear-gradient(135deg, $dm-surface 0%, $dm-hover 100%);
+  }
+
+  &[open] > summary {
+    border-bottom-color: $dm-hover;
+  }
+}
+
+body.dark-mode mark {
+  background: $dm-mark-bg;
+}
+
+body.dark-mode a:hover {
+  color: lighten($dm-accent, 12%) !important;
+}
+
+
+body.dark-mode .blog,
+body.dark-mode .blog-container,
+body.dark-mode .post-container,
+body.dark-mode .about-image-container,
+body.dark-mode .about-iframe-container {
+  background: $dm-surface !important;
+  color: $dm-text !important;
+  box-shadow: 0 4px 8px 0 rgba(0,0,0,0.4), 0 6px 20px 0 rgba(0,0,0,0.3);
+}
+
+body.dark-mode .main-content {
+  color: $dm-text !important;
+}
+
+body.dark-mode .blog:hover,
+body.dark-mode .post-container:hover,
+body.dark-mode .about-image-container:hover {
+  background: $dm-hover !important;
+  box-shadow: 0 8px 16px 0 rgba(0,0,0,0.5), 0 12px 40px 0 rgba(0,0,0,0.4) !important;
+}
+
+body.dark-mode .blog-tag,
+body.dark-mode .post-tag {
+  background: $dm-hover !important;
+  color: $dm-text !important;
+}
+
+body.dark-mode .site-footer {
+  background: $dm-nav !important;
+  border-top-color: lighten($dm-nav, 8%) !important;
+}
+
+body.dark-mode .in-post-date { color: $dm-muted !important; }
+
+body.dark-mode .site-footer-content {
+  color: $dm-muted !important;
+}
+
+body.dark-mode .blog-excerpt,
+body.dark-mode .post-excerpt-container {
+  color: $dm-muted !important;
+}
+
+body.dark-mode .blog-image,
+body.dark-mode .post-image {
+  filter: brightness(0.85) contrast(1.05);
+}
+
+// Navigation dark mode styles
+body.dark-mode nav {
+  background-color: $dm-nav !important;
+  border-bottom: 1px solid lighten($dm-nav, 8%) !important;
+}
+
+body.dark-mode .topnav {
+  background-color: $dm-nav !important;
+}
+
+body.dark-mode .topnav a {
+  color: $dm-text !important;
+}
+
+body.dark-mode .topnav a:first-child {
+  color: #fff !important;
+}
+
+body.dark-mode .topnav a:hover,
+body.dark-mode .dropdown:hover .dropbtn {
+  color: $dm-accent !important;
+}
+
+// Mobile navigation dark mode
+body.dark-mode .nav-hamburger {
+  .hamburger-bar { background: $dm-text; }
+  &:hover { background: rgba($dm-accent, 0.12); }
+}
+
+body.dark-mode .nav-links {
+  a {
+    border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+  }
+}
+
+// Heading dark mode styles
+body.dark-mode h1 {
+  color: #fff !important;
+}
+
+body.dark-mode h1:after {
+  border-bottom: 3px solid $dm-accent !important;
+}
+
+body.dark-mode h2 {
+  color: $dm-text !important;
+}
+
+body.dark-mode h2:after {
+  border-bottom: 2px solid $dm-accent !important;
+}
+
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h6 {
+  color: $dm-text !important;
+}
+
+body.dark-mode h5 {
+  color: $dm-muted !important;
+}
+
+body.dark-mode h5:before {
+  color: lighten($dm-nav, 20%) !important;
+}
+
+// Post, pub, software, blog card dark mode styles
+body.dark-mode .post-title,
+body.dark-mode .pub-title,
+body.dark-mode .soft-title,
+body.dark-mode .tutor-title,
+body.dark-mode .blog-title {
+  color: $dm-text !important;
+}
+
+body.dark-mode .post-title:hover,
+body.dark-mode .pub-title:hover,
+body.dark-mode .soft-title:hover,
+body.dark-mode .tutor-title:hover,
+body.dark-mode .blog-title:hover {
+  color: $dm-accent !important;
+}
+
+body.dark-mode .post-excerpt,
+body.dark-mode .pub-excerpt,
+body.dark-mode .soft-excerpt,
+body.dark-mode .tutor-excerpt,
+body.dark-mode .blog-excerpt {
+  color: $dm-muted !important;
+}
+
+body.dark-mode .pub-authors,
+body.dark-mode .pub-journal,
+body.dark-mode .pub-year {
+  color: $dm-muted !important;
+}
+
+body.dark-mode .pub-authors:hover,
+body.dark-mode .pub-journal:hover,
+body.dark-mode .pub-year:hover {
+  color: $dm-accent !important;
+}
+
+body.dark-mode .post-tag,
+body.dark-mode .pub-tag,
+body.dark-mode .soft-tag,
+body.dark-mode .tutor-tag,
+body.dark-mode .blog-tag {
+  background: $dm-hover !important;
+  color: $dm-text !important;
+}
+
+body.dark-mode .topic-title {
+  color: $dm-text !important;
+}
+
+body.dark-mode .topic-title:hover {
+  color: $dm-accent !important;
+}
+
+body.dark-mode .about-name,
+body.dark-mode .about-tag {
+  color: $dm-text !important;
+}
+
+body.dark-mode .about-name:hover,
+body.dark-mode .about-tag:hover {
+  color: $dm-accent !important;
+}
+
+// Link hover dark mode
+body.dark-mode .blog a:hover,
+body.dark-mode .post-container a:hover,
+body.dark-mode .main-content a:hover {
+  color: lighten($dm-accent, 12%) !important;
+}
+
+body.dark-mode .site-footer a:hover,
+body.dark-mode .toc a:hover {
+  color: $dm-accent !important;
+}
+
+// ── Back to top button ─────────────────────────────────────────────────────────
+
+#back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: $body-link-color;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  z-index: 900;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    background: $body-link-hover-color;
+  }
+
+  &.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+body.dark-mode #back-to-top {
+  background: $dm-accent;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+
+  &:hover {
+    background: lighten($dm-accent, 8%);
+  }
+}
+
+@include mobile {
+  #back-to-top {
+    bottom: 1.25rem;
+    right: 1rem;
+    width: 40px;
+    height: 40px;
+
+    svg { width: 18px; height: 18px; }
+  }
+}
+
+// ── Reading mode button (desktop only) ────────────────────────────────────────
+
+#reading-mode-btn {
+  @include tabletmobile { display: none !important; }
+
+  background: none;
+  border: none;
+  padding: 0.25rem 0.4rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  color: $nav-link-color;
+  opacity: 0.5;
+  transition: opacity 0.2s, background 0.2s, color 0.2s;
+  line-height: 1;
+  flex-shrink: 0;
+
+  svg { width: 17px; height: 17px; display: block; }
+
+  &:hover { opacity: 1; background: rgba($h1-underline-color, 0.08); }
+}
+
+// Reading mode
+body.reading-mode {
+  // Nav fades out but stays hoverable (no pointer-events change)
+  nav {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  // Hovering the invisible nav area reveals everything
+  nav:hover { opacity: 1; }
+
+  // TOC at rest in reading mode: waits for nav to finish fading (delay = nav duration),
+  // then fades itself — this gives states: nav fading/TOC visible → both gone
+  #markdown-toc {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease 0.3s;
+  }
+
+  // While nav is hovered: TOC stays/snaps back to fully visible
+  nav:hover ~ .main-content #markdown-toc {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.15s ease 0s;
+  }
+
+  #back-to-top      { opacity: 0 !important; pointer-events: none !important; }
+  #reading-mode-btn { opacity: 0.85; color: $h1-underline-color; }
+}
+
+body.dark-mode #reading-mode-btn { color: $dm-muted; }
+body.dark-mode.reading-mode #reading-mode-btn { color: $dm-accent; }

@@ -1,0 +1,17 @@
+# Software projects displayed as thumbnail cards on the software page.
+# Each entry links to GitHub (or docs if github is absent).
+
+- title: ILIPS - 2025
+  image: I-lips.png
+  language: JS
+  github: https://jecrcconference.in/ILIPS2025/
+  description: "Built the official website for ILIPS 2025, an international conference platform featuring participant registration, conference information, abstract management, and responsive user experience. The platform served 3,339+ visitors from 43 countries with a focus on scalability, security, and performance."
+
+
+# Template
+# - title: Name of project
+#   image: Name of image file 
+#   language: Language of project
+#   github: GH link
+#   docs: docs link
+#   description: desc

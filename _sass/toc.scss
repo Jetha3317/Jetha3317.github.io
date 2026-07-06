@@ -1,0 +1,122 @@
+@import "size";
+@import "variables";
+
+// ── Sticky pill navigation ────────────────────────────────────────────────────
+//
+// The TOC is injected into .main-content which has a horizontal padding
+// of 2rem (desktop/tablet) / 1.25rem (mobile). Negative margins
+// let the sticky bar bleed wall-to-wall across that padding zone.
+
+#markdown-toc {
+  list-style: none;
+  margin: 0 0 2rem;
+
+  position: sticky;
+  top: var(--nav-height, 57px);
+  z-index: 500;
+
+  // Bleed past content padding so the bar spans edge-to-edge
+  @include desktop {
+    margin-left: -2rem;
+    margin-right: -2rem;
+    padding: 0.55rem 2rem;
+  }
+  @include tablet {
+    margin-left: -2rem;
+    margin-right: -2rem;
+    padding: 0.5rem 2rem;
+  }
+  @include mobile {
+    position: static;
+    top: auto;
+    z-index: auto;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0.4rem 0;
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
+    box-shadow: none;
+    flex-wrap: wrap;
+  }
+
+  background: rgba($card-bg-color, 0.97);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid $hr-border-color;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: opacity 0.3s ease;
+
+  &.toc-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &.toc-scrolled {
+    opacity: 0.72;
+    &:hover { opacity: 1; }
+  }
+
+  // Must come after toc-hidden/toc-scrolled to win the cascade
+  @include mobile {
+    &.toc-hidden,
+    &.toc-scrolled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+
+  // Kill old pipe-separator rules
+  li {
+    display: inline-block;
+    padding: 0 !important;
+    margin: 0;
+    border: none !important;
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.28rem 0.75rem;
+    border-radius: 1rem;
+    background: $toc-pill-bg;
+    color: $nav-link-color;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+      background: lighten($h1-underline-color, 15%);
+      color: #fff;
+    }
+
+    &.toc-active {
+      background: $h1-underline-color;
+      color: #fff;
+    }
+  }
+}
+
+// ── Dark mode ─────────────────────────────────────────────────────────────────
+
+body.dark-mode #markdown-toc {
+  background: rgba($dm-nav, 0.97);
+  border-bottom-color: $dm-hover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+  a {
+    background: $dm-hover;
+    color: $dm-text;
+
+    &:hover        { background: darken($dm-accent, 8%); color: #fff; }
+    &.toc-active   { background: $dm-accent; color: #fff; }
+  }
+}

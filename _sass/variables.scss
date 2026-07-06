@@ -1,0 +1,163 @@
+// ── Font stacks ───────────────────────────────────────────────────────────────
+// System-UI gives Inter on modern macOS, Segoe UI on Windows, Roboto on Android
+// — identical quality to a web font, zero external dependency.
+$font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+            "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+$font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace;
+
+// ── Surfaces & backgrounds ────────────────────────────────────────────────────
+$body-bg-color:           #faf9f7 !default;   // page background
+$card-bg-color:           #ffffff !default;   // card / panel background
+$card-image-bg:           #f5f5f5 !default;   // card image placeholder
+$surface-gradient:        linear-gradient(135deg, #fdf6f6 0%, #f5f8fd 100%) !default;
+
+// ── Navigation ────────────────────────────────────────────────────────────────
+$nav-font-family:         $font-sans;
+$nav-font-size:           1.05rem;
+$nav-font-size-mobile:    1rem;
+$nav-font-weight:         400;
+$nav-bg-color:            #f5f3ef !default;
+$nav-site-name-color:     #1a1a1a !default;
+$nav-site-font-weight:    700;
+$nav-line-color:          #e4e1db !default;
+$nav-link-color:          #4a4744 !default;
+$nav-link-hover-color:    #c0584e !default;
+$nav-border-color:        #e4e1db !default;
+$nav-moon-color:          #b0a898 !default;   // moon icon in theme toggle
+
+// ── Topic cards ───────────────────────────────────────────────────────────────
+$topic-font-size:         1.4rem;
+$topic-font-size-mobile:  1.1rem;
+$topic-font-weight:       500;
+
+// ── Heading type scale ────────────────────────────────────────────────────────
+$h1-color:               #1a1a1a !default;
+$h1-font-size:           2.2rem;
+$h1-font-size-tablet:    1.8rem;
+$h1-font-size-mobile:    1.6rem;
+$h1-font-weight:         600;
+$h1-underline-color:     #c0584e !default;
+
+$h2-font-size:           1.9rem;
+$h2-font-size-tablet:    1.6rem;
+$h2-font-size-mobile:    1.4rem;
+
+$h3-font-size:           1.45rem;
+$h3-font-size-tablet:    1.3rem;
+$h3-font-size-mobile:    1.15rem;
+
+$h5-color:               #7a7068 !default;   // muted warm gray for pull-quotes
+$h5-font-size:           1.2rem;
+$h5-font-size-mobile:    1.05rem;
+$h5-font-family:         Georgia, serif;
+$h5-font-style:          italic;
+$h5-font-weight:         400;
+
+$heading-color:          #1a1a1a !default;
+$heading-font-weight:    500;
+$heading-small-font-weight: 500;
+$heading-underline-color: #c0584e !default;
+
+// ── Body ──────────────────────────────────────────────────────────────────────
+$body-font-family:       $font-sans;
+$body-font-size:         1.15rem;
+$body-font-size-tablet:  1.05rem;
+$body-font-size-mobile:  1rem;
+$body-font-weight:       400;
+$body-text-color:        #2c2825 !default;
+$body-link-color:        #c0584e !default;
+$body-link-hover-color:  #9e403a !default;
+$strong-font-weight:     600;
+
+// ── Mark / highlight ─────────────────────────────────────────────────────────
+$mark-bg:    rgba(255, 200, 30, 0.42) !default;   // warm amber on cream
+$dm-mark-bg: rgba(255, 195, 30, 0.20) !default;   // softer gold on dark slate
+
+// ── Markdown / blockquotes ───────────────────────────────────────────────────
+$blockquote-text-color:  #6a6460 !default;
+$blockquote-font-style:  italic;
+$blockquote-font-weight: 400;
+$blockquote-line-color:  #c0584e !default;
+
+// ── Footer ────────────────────────────────────────────────────────────────────
+$footer-text-color:      #9a9088 !default;
+$footer-bg-color:        #2c2825 !default;
+$footer-font-size:       0.9rem;
+$footer-font-size-mobile: 0.85rem;
+$footer-font-weight:     400;
+
+// ── Code ──────────────────────────────────────────────────────────────────────
+$code-font-family:       $font-mono;
+$code-font-size:         0.9rem;
+$code-font-size-mobile:  0.875rem;
+$code-bg-color:          #f4f6f9 !default;
+$code-text-color:        #476582 !default;
+
+// ── Borders ───────────────────────────────────────────────────────────────────
+$border-color:           #606c71 !default;
+$table-border-color:     #e8eaec !default;
+$hr-border-color:        #e8eaec !default;
+
+// ── Post cards ───────────────────────────────────────────────────────────────
+$post-font-family:       $font-sans;
+$post-title-font-weight: 600;
+$post-title-color:       #1a1a1a;
+$post-title-font-size:   1.05rem;
+$post-title-font-size-mobile: 0.975rem;
+$post-font-size:         0.9rem;
+$post-font-size-mobile:  0.875rem;
+$post-tag-color:         #FFFFFF;
+$post-tag-font-size:     0.8rem;
+$post-tag-font-weight:   500;
+$post-tag-bg-color:      #4a4744 !default;
+$in-post-info-font-weight: 600;
+$post-hover-color:       #f5f3ef;
+
+// ── Dark mode palette ─────────────────────────────────────────────────────────
+$dm-bg:      #282c36 !default;   // dark slate body
+$dm-surface: #31353f !default;   // cards / panels
+$dm-hover:   #3b3f4c !default;   // hover state
+$dm-nav:     #1f222b !default;   // nav bar
+$dm-text:    #e8e4d8 !default;   // warm off-white text
+$dm-muted:   #9a96a6 !default;   // muted labels / meta
+$dm-accent:  #e0705a !default;   // terracotta accent
+
+// ── TOC ───────────────────────────────────────────────────────────────────────
+$toc-pill-bg:             #f0f0f0 !default;
+
+// ── Service / brand badge colours ─────────────────────────────────────────────
+$badge-orcid-color:       #a6ce39 !default;
+$badge-ads-color:         #1b3a6b !default;
+$badge-github-color:      #24292f !default;
+$badge-keynote-bg:        #b87a10 !default;
+$badge-keynote-text:      #8a5c08 !default;
+$badge-keynote-dm:        #e0a030 !default;
+$badge-keynote-text-dm:   #d4a040 !default;
+
+// ── Alert blockquote colours (light) ──────────────────────────────────────────
+$bq-note-color:           #0969da !default;
+$bq-tip-color:            #1a7f37 !default;
+$bq-important-color:      #8250df !default;
+$bq-warning-color:        #9a6700 !default;
+$bq-caution-color:        #c0584e !default;   // matches site accent
+$bq-disclaimer-color:     #0e7490 !default;   // teal
+
+// ── Alert blockquote colours (dark) ───────────────────────────────────────────
+$bq-note-dm:              #4493f8 !default;
+$bq-tip-dm:               #3fb950 !default;
+$bq-important-dm:         #a371f7 !default;
+$bq-warning-dm:           #d29922 !default;
+$bq-caution-dm:           #e0705a !default;   // matches site dm accent
+$bq-disclaimer-dm:        #22d3ee !default;   // cyan
+
+// ── Publications ─────────────────────────────────────────────────────────────
+$pub-font-family:        $font-sans;
+$pub-font-weight:        400;
+$pub-author-color:       #7a7068;
+$pub-author-font-size:   0.9rem;
+$pub-author-font-size-mobile: 0.85rem;
+$pub-year-color:         #767676;
+$pub-year-font-size:     0.9rem;
+$pub-year-font-size-mobile: 0.85rem;
+$pub-excerpt-font-size:  0.9rem;
+$pub-excerpt-font-size-mobile: 0.85rem;

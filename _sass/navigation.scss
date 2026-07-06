@@ -1,0 +1,243 @@
+@import "size";
+@import "variables";
+
+// ── Nav wrapper ───────────────────────────────────────────────────────────────
+
+nav {
+  background-color: $nav-bg-color;
+  top: 0;
+  position: sticky;
+  border-bottom: 1px solid $nav-border-color;
+  font-family: $nav-font-family;
+  font-weight: $nav-font-weight;
+  z-index: 1000;
+  transition: opacity 0.3s ease;
+
+  @include desktop { padding: 0.75rem 0; }
+  @include tablet  { padding: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+  @include mobile  { padding: 0; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+
+  // Fade on scroll — desktop only (JS adds .scrolled class)
+  &.scrolled {
+    @include desktop {
+      opacity: 0.85;
+      &:hover { opacity: 1; }
+    }
+  }
+
+  // Hide on scroll-down — mobile/tablet only (JS adds .nav-hidden class)
+  &.nav-hidden {
+    @include tabletmobile {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+}
+
+// ── Topnav row ────────────────────────────────────────────────────────────────
+
+.topnav {
+  background-color: $nav-bg-color;
+  display: flex;
+  align-items: center;
+  position: relative;
+
+  @include desktop {
+    max-width: 75%;
+    margin: 0 auto;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  @include tabletmobile {
+    max-width: 100%;
+    padding: 0 1rem;
+    flex-wrap: wrap; // .nav-links wraps to a second row below the header bar
+    justify-content: space-between;
+  }
+}
+
+// ── Site name ─────────────────────────────────────────────────────────────────
+
+.site-name {
+  font-weight: $nav-site-font-weight;
+  color: $nav-site-name-color;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  @include desktop { font-size: 1.6rem;  padding: 0.6rem 1rem 0.6rem 0; }
+  @include tablet  { font-size: 1.3rem;  padding: 0.85rem 0; flex: 1; }
+  @include mobile  { font-size: 1.15rem; padding: 0.8rem 0;  flex: 1; }
+}
+
+// ── Nav links ─────────────────────────────────────────────────────────────────
+
+.nav-links {
+  display: flex;
+  align-items: center;
+
+  @include desktop {
+    gap: 0.2rem;
+
+    a {
+      color: $nav-link-color;
+      text-decoration: none;
+      padding: 0.5rem 0.8rem;
+      font-size: $nav-font-size;
+      border-radius: 0.3rem;
+      white-space: nowrap;
+      transition: color 0.2s, background 0.2s;
+
+      &:hover { color: $nav-link-hover-color; }
+    }
+  }
+
+  @include tabletmobile {
+    order: 3;         // renders below site-name and .nav-controls
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.32s ease;
+
+    &.open { max-height: 560px; }
+
+    a {
+      display: block;
+      color: $nav-link-color;
+      text-decoration: none;
+      border-bottom: 1px solid rgba($nav-border-color, 0.8);
+      transition: color 0.15s, background 0.15s;
+      -webkit-tap-highlight-color: transparent;
+
+      &:last-child { border-bottom: none; }
+
+      &:hover, &:active {
+        color: $nav-link-hover-color;
+        background: rgba($h1-underline-color, 0.04);
+      }
+    }
+
+    @include tablet { a { padding: 1rem 0.25rem; font-size: 1.05rem; font-weight: 500; } }
+    @include mobile { a { padding: 1.1rem 0.25rem; font-size: 1.1rem;  font-weight: 500; } }
+  }
+}
+
+// ── Controls bar (theme toggle + hamburger) ───────────────────────────────────
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+
+  @include desktop { margin-left: 0.75rem; }
+}
+
+// ── Hamburger button ──────────────────────────────────────────────────────────
+
+.nav-hamburger {
+  background: none;
+  border: none;
+  padding: 8px 4px;
+  cursor: pointer;
+  display: none; // hidden on desktop
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  border-radius: 0.3rem;
+  transition: background 0.15s;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover { background: rgba($h1-underline-color, 0.08); }
+
+  .hamburger-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: $nav-link-color;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  // Animate to × when open
+  &.open {
+    .hamburger-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger-bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  }
+
+  @include tabletmobile { display: flex; }
+}
+
+// ── Theme toggle switch ───────────────────────────────────────────────────────
+
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.theme-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.theme-switch-track {
+  position: relative;
+  width: 52px;
+  height: 26px;
+  background: $nav-line-color;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  transition: background 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.theme-switch-sun,
+.theme-switch-moon {
+  width: 12px;
+  height: 12px;
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.3s, color 0.3s;
+  flex-shrink: 0;
+}
+
+.theme-switch-sun  { color: $nav-link-hover-color; opacity: 1; }
+.theme-switch-moon { color: $nav-moon-color; opacity: 0.5; }
+
+.theme-switch-thumb {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: left 0.3s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.theme-switch-input:checked + .theme-switch-track {
+  background: $dm-hover;
+  .theme-switch-sun  { opacity: 0.3; color: $dm-muted; }
+  .theme-switch-moon { opacity: 1;   color: $dm-accent; }
+  .theme-switch-thumb { left: calc(100% - 23px); }
+}
+
+body.dark-mode .theme-switch-track {
+  background: $dm-hover;
+  .theme-switch-sun  { opacity: 0.3; color: $dm-muted; }
+  .theme-switch-moon { opacity: 1;   color: $dm-accent; }
+  .theme-switch-thumb { left: calc(100% - 23px); }
+}

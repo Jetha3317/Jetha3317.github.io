@@ -1,0 +1,25 @@
+title: Jetha Ram
+description: "Jetha Ram — A free Dev, who is bounded"
+show_downloads: true
+google_analytics: G-9DYSS0RBB3
+twitter_username: jetha3317
+title_image: /assets/images/homeimage.png
+post_author: Jetha Ram
+image_path: /assets/images
+url: "https://jetha.xyz"
+
+plugins:
+  - jekyll-target-blank
+
+defaults:
+  -
+    scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+
+kramdown:
+   toc_levels: 1..2
+
+exclude: [vendor]
